@@ -3,8 +3,25 @@ import type { HeroesResponse } from "../types/get-heroes.response"
 
 const BASE_URL = import.meta.env.VITE_API_URL
 
-export const getHeroesByPageAction = async (): Promise<HeroesResponse> => {
-  const { data } = await heroApi.get<HeroesResponse>('/')
+export const getHeroesByPageAction = async (
+  page: number,
+  limit: number = 6
+): Promise<HeroesResponse> => {
+
+  if (isNaN(page)) {
+    page = 1
+  }
+
+  if (isNaN(limit)) {
+    limit = 6
+  }
+
+  const { data } = await heroApi.get<HeroesResponse>('/', {
+    params: {
+      limit,
+      offset: (page - 1) * limit
+    }
+  })
 
   const heroes = data.heroes.map(hero => ({
     ...hero,
