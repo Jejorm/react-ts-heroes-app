@@ -24,10 +24,10 @@ export const CustomBreadcrumbs = ({ currentPage, breadcrumbs = [] }: Props) => {
         {
           breadcrumbs.map((crumb) => (
             <div className="flex items-center">
+              <BreadcrumbSeparator>
+                <SlashIcon className="mr-4" />
+              </BreadcrumbSeparator>
               <BreadcrumbItem>
-                <BreadcrumbSeparator>
-                  <SlashIcon />
-                </BreadcrumbSeparator>
                 <BreadcrumbLink asChild>
                   <Link to={crumb.to}>{crumb.label}</Link>
                 </BreadcrumbLink>
