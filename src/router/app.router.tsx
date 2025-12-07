@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router"
+import { createBrowserRouter, Navigate } from "react-router"
 import { HomePage } from '@/heroes/pages/home/HomePage'
 import { HeroPage } from "@/heroes/pages/hero/HeroPage"
 import { AdminPage } from "@/admin/pages/AdminPage"
@@ -18,13 +18,17 @@ export const appRouter = createBrowserRouter([
         element: <HomePage />
       },
       {
-        path: 'heroes/1',
+        path: 'heroes/:idSlug',
         element: <HeroPage />
       },
       {
         path: 'search',
         element: <SearchPage />
       },
+      {
+        path: '*',
+        element: <Navigate to='/' />
+      }
     ]
   },
   {
