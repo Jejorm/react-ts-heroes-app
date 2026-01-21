@@ -2,7 +2,6 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, test } from 'vitest'
 import { SearchControls } from './SearchControls'
 import { MemoryRouter } from 'react-router'
-import { TestTubeIcon } from 'lucide-react'
 
 if (typeof window.ResizeObserver === 'undefined') {
   class ResizeObserver {
